@@ -252,7 +252,8 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   height: 100%;
 }
 
-.app.topology-mode .animator-shell {
+.app.topology-mode .animator-shell,
+.app.quest-mode .animator-shell {
   position: absolute;
   width: 0;
   height: 0;
@@ -261,6 +262,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   pointer-events: none;
 }
 .app:not(.topology-mode) .topology-shell { display: none; }
+.app:not(.quest-mode) .quest-shell { display: none; }
 
 .topology-shell {
   flex: 1;
@@ -411,3 +413,161 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 .bar.h0 { background: #5aa7ff; }
 .bar.h1 { background: #b07cff; }
 
+
+/* ── little holes (Topology Quest) ──────────────────────────────────────── */
+
+.quest-shell {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: 1fr 120px;
+  grid-template-areas:
+    "side center"
+    "barcode barcode";
+  background: #efe2cc;
+  color: #4a3b32;
+  font-family: "Nunito", "Avenir Next Rounded", "Segoe UI Rounded", "Trebuchet MS", sans-serif;
+  font-style: normal;
+}
+.quest-side {
+  grid-area: side;
+  padding: 48px 14px 14px;
+  border-right: 1px solid #e0c9a8;
+  background: #f7ecda;
+  overflow: auto;
+}
+.quest-center {
+  grid-area: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3e9d7;
+  container-type: size;
+  min-width: 0;
+}
+.quest-barcode {
+  grid-area: barcode;
+  border-top: 1px solid #e0c9a8;
+  padding: 8px 16px 12px;
+  background: #f7ecda;
+  overflow: auto;
+}
+.quest-canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  border-radius: 18px;
+  box-shadow: none;
+  cursor: grab;
+  background: #f3e9d7;
+}
+.quest-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #5c4b3a;
+  margin-bottom: 10px;
+  font-style: normal;
+}
+.quest-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.quest-level-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid #d4b896;
+  background: #fff8ee;
+  color: #5c4b3a;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+.quest-level-btn.active {
+  background: #ffb4a2;
+  border-color: #e89580;
+}
+.quest-mission {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #4a3b32;
+}
+.quest-goal {
+  font-size: 12px;
+  color: #7a6555;
+  margin-bottom: 10px;
+}
+.quest-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  color: #5c4b3a;
+}
+.quest-eps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.quest-eps input[type="range"] {
+  width: 100%;
+  accent-color: #a2d2ff;
+}
+.quest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.quest-btn {
+  border: 1px solid #d4b896;
+  background: #fff8ee;
+  color: #5c4b3a;
+  border-radius: 999px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+.quest-btn:hover { background: #ffe8d1; }
+.quest-hint {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #7a6555;
+  margin-top: 6px;
+}
+.quest-win {
+  margin-top: 12px;
+}
+.quest-woo {
+  font-size: 20px;
+  font-weight: 800;
+  color: #e0765a;
+  margin-bottom: 8px;
+}
+.quest-bar-title {
+  font-size: 12px;
+  color: #7a6555;
+  margin-bottom: 6px;
+}
+.quest-bars .bar-track {
+  background: #e8d7c0;
+}
+.quest-bars .bar.h0 { background: #7eb8da; }
+.quest-bars .bar.h1 { background: #c9a0dc; }
+.quest-bars .bar.h1.longest {
+  background: #ff8fab;
+}
+.quest-mode .mode-btn.active {
+  background: #ffb4a2;
+  color: #4a3b32;
+  border-color: #e89580;
+}
