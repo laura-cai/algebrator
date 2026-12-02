@@ -1,0 +1,413 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #6a7a8a; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a14;
+  container-type: size;
+}
+
+/* The interpreter's List(Path) (or its error), shown as text before the
+   animation pane is built. */
+.output {
+  align-self: stretch;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cfe3ff;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+/* Leave room for the reveal button, which only overlays this pane while the
+   code column is hidden. */
+.app.code-hidden .output { padding-top: 48px; }
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
+/* Shape and speed sliders overlaid on the animation pane. */
+.controls {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 28px;
+  padding: 8px 14px;
+  background: rgba(15, 15, 30, 0.85);
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+}
+.control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b8a888;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.control input[type="range"] {
+  width: 140px;
+  accent-color: #89ddff;
+}
+.control select {
+  max-width: 160px;
+  background: #0d0d1a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+/* ── Mode bar + Topology laboratory ─────────────────────────────────────── */
+
+.mode-bar {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 30;
+  display: flex;
+  gap: 6px;
+}
+.mode-btn {
+  background: #2a2a4a;
+  color: #b8a888;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.mode-btn.active {
+  background: #3a4a7a;
+  color: #e8d8b0;
+  border-color: #89ddff;
+}
+.mode-btn:hover { background: #3a3a5e; }
+
+.app { position: relative; }
+
+.animator-shell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  height: 100%;
+}
+
+.app.topology-mode .animator-shell {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.app:not(.topology-mode) .topology-shell { display: none; }
+
+.topology-shell {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 220px 1fr 260px;
+  grid-template-rows: 1fr 140px;
+  grid-template-areas:
+    "left center right"
+    "barcode barcode barcode";
+  gap: 0;
+  background: #0a0a14;
+  color: #d4c5a0;
+  height: 100%;
+}
+.topo-left {
+  grid-area: left;
+  padding: 48px 14px 14px;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+  overflow: auto;
+}
+.topo-center {
+  grid-area: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #07070f;
+  container-type: size;
+  min-width: 0;
+}
+.topo-right {
+  grid-area: right;
+  padding: 48px 14px 14px;
+  border-left: 1px solid #3a3a5e;
+  background: #0f0f1e;
+  overflow: auto;
+}
+.topo-barcode {
+  grid-area: barcode;
+  border-top: 1px solid #3a3a5e;
+  padding: 8px 16px 12px;
+  background: #0d0d1a;
+  overflow: auto;
+}
+.topo-canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  background: #05050c;
+  cursor: crosshair;
+}
+.topo-left h2, .topo-right h2, .topo-barcode h2 {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: normal;
+  color: #e8d8b0;
+  margin-bottom: 10px;
+}
+.topo-right h2.h0 { color: #5aa7ff; }
+.topo-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: #b8a888;
+}
+.topo-label select,
+.topo-label input[type="range"] {
+  width: 100%;
+}
+.topo-label select {
+  background: #0d0d1a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+.topo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.topo-hint {
+  font-size: 11px;
+  color: #6a7a8a;
+  line-height: 1.4;
+  margin: 8px 0 12px;
+}
+.topo-stats, .topo-matrix {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #cfe3ff;
+  white-space: pre-wrap;
+  margin: 0 0 12px;
+}
+.topo-matrix {
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid #3a3a5e;
+  padding: 8px;
+  background: #0a0a14;
+  font-size: 10px;
+}
+.barcode {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+}
+.barcode-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ffe08a;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 2;
+}
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bar-label {
+  width: 24px;
+  font-size: 11px;
+  color: #8a8aca;
+}
+.bar-track {
+  position: relative;
+  flex: 1;
+  height: 10px;
+  background: #1a1a2e;
+  border-radius: 2px;
+}
+.bar {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 2px;
+  min-width: 2px;
+}
+.bar.h0 { background: #5aa7ff; }
+.bar.h1 { background: #b07cff; }
+
